@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No indexar esta página ni sus imágenes en buscadores -->
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="OrbeAutomata: tecnología, historia y sistemas complejos.">
+  <title>OrbeAutomata · Tecnología, historia y sistemas complejos</title>
+  <link rel="preconnect" href="https://www.orbeautomata.es">
+  <style>
+    :root { color-scheme: dark; --line: rgba(241,91,42,.35); --orange: #f15b2a; --muted: #a7a29c; --dim: #8b857f; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 34px 20px;
+      color: #f2f0ec; font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(241,91,42,.09), transparent 48%),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) 0 0 / 44px 44px,
+        #080808;
+    }
+    .frame {
+      position: relative; width: min(100%, 900px); padding: clamp(24px, 5vw, 58px); text-align: center;
+      background: linear-gradient(145deg, rgba(20,20,20,.96), rgba(8,8,8,.97));
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 90px rgba(0,0,0,.58), inset 0 0 45px rgba(241,91,42,.035);
+    }
+    .frame::before, .frame::after {
+      content: ""; position: absolute; width: 42px; height: 42px; pointer-events: none;
+      border: 0 solid var(--orange);
+    }
+    .frame::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+    .frame::after { right: 10px; bottom: 10px; border-width: 0 1px 1px 0; }
+    .corner { position: absolute; top: 17px; right: 20px; color: #62564f; font: 9px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .12em; }
+    .eyebrow, .button, .topics { text-transform: uppercase; }
+    .eyebrow {
+      display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 24px;
+      color: var(--orange); font-size: 11px; font-weight: 650; letter-spacing: .24em;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 32px; height: 1px; background: var(--orange); opacity: .7; }
+    .brand { display: block; width: min(100%, 690px); height: auto; margin: 0 auto 32px; filter: drop-shadow(0 0 22px rgba(241,91,42,.08)); }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 39px); line-height: 1.18; font-weight: 500; letter-spacing: .015em; }
+    .intro { max-width: 570px; margin: 17px auto 30px; color: var(--muted); font-size: clamp(15px, 2vw, 17px); line-height: 1.75; }
+    .button {
+      display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 12px; padding: 0 27px;
+      color: #080808; background: var(--orange); border: 1px solid var(--orange);
+      text-decoration: none; font-size: 13px; font-weight: 750; letter-spacing: .12em;
+      transition: .2s ease; transition-property: background-color, color, transform, box-shadow;
+    }
+    .button:hover, .button:focus-visible { color: var(--orange); background: transparent; box-shadow: 0 0 24px rgba(241,91,42,.17); transform: translateY(-2px); }
+    .button:focus-visible { outline: 2px solid #f2f0ec; outline-offset: 3px; }
+    .button svg { width: 17px; height: 17px; }
+    .countdown { margin: 22px 0 0; color: var(--dim); font-size: 12px; letter-spacing: .04em; }
+    .countdown strong { color: var(--orange); font-weight: 650; }
+    .topics {
+      margin: 36px 0 0; padding-top: 18px; color: var(--dim); font-size: 10px; letter-spacing: .2em; line-height: 2;
+      background: linear-gradient(90deg, transparent, var(--line), transparent) top / min(100%, 430px) 1px no-repeat;
+    }
+    .topics span { color: var(--orange); padding: 0 8px; }
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      .frame { padding: 42px 20px 30px; }
+      .brand { margin-bottom: 26px; }
+      .eyebrow { font-size: 9px; letter-spacing: .16em; }
+      .eyebrow::before, .eyebrow::after { width: 18px; }
+      .button { width: 100%; }
+      .corner { top: 13px; right: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div class="corner" aria-hidden="true">OA // 01.00</div>
+    <p class="eyebrow">Acceso al archivo</p>
+    <img class="brand" src="orbeautomata-header.svg" width="1200" height="300" fetchpriority="high"
+         alt="OrbeAutomata. Tecnología, historia y sistemas complejos">
+    <h1>Ideas que conectan mundos.</h1>
+    <p class="intro">Tecnología, historia y sistemas complejos: un espacio para explorar descubrimientos, preguntas y conexiones que merece la pena conocer.</p>
+    <a class="button" id="enter" href="https://www.orbeautomata.es/">
+      Entrar en OrbeAutomata
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+    </a>
+    <p class="countdown" id="status" role="status" hidden>Acceso automático en <strong><span id="seconds">4</span> segundos</strong></p>
+    <p class="topics">Tecnología <span>·</span> Historia <span>·</span> Sistemas complejos</p>
+  </main>
+  <script>
+    (() => {
+      const status = document.getElementById("status");
+      const seconds = document.getElementById("seconds");
+      const enter = document.getElementById("enter");
+      let remaining = 4;
+      status.hidden = false;
+
+      const timer = setInterval(() => {
+        if (--remaining > 0) {
+          seconds.textContent = remaining;
+          return;
+        }
+        clearInterval(timer);
+        status.textContent = "Abriendo OrbeAutomata…";
+        // replace: el botón «Atrás» no devuelve a esta página en bucle
+        location.replace(enter.href);
+      }, 1000);
+
+      enter.addEventListener("click", () => {
+        clearInterval(timer);
+        status.textContent = "Acceso manual seleccionado.";
+      });
+    })();
+  </script>
+</body>
+</html>
