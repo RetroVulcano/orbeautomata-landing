@@ -1,7 +1,10 @@
 ORBEAUTOMATA - LANDING PAGE PARA GITHUB PAGES
 
-Sube estos dos archivos directamente a la RAIZ del repositorio:
+Sube estos dos archivos a la RAIZ del repositorio (sustituyendo los anteriores):
 - index.html
 - orbeautomata-header.svg
 
-No hay carpetas ni dependencias. En GitHub: Add file > Upload files, arrastra los dos archivos y confirma el commit. Después configura Settings > Pages para publicar desde la rama principal y /(root).
+Publicacion: Settings > Pages, rama principal y /(root).
+
+No indexacion: se hace con la etiqueta <meta name="robots"> de index.html.
+NO bloquees el sitio con robots.txt: el buscador no podria leer la etiqueta.
