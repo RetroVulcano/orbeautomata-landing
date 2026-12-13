@@ -83,7 +83,7 @@
       Entrar en OrbeAutomata
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
     </a>
-    <p class="countdown" id="status" role="status" hidden>Acceso automático en <strong><span id="seconds">8</span> segundos</strong></p>
+    <p class="countdown" id="status" role="status" hidden>Acceso automático en <strong><span id="seconds">4</span> segundos</strong></p>
     <p class="topics">Tecnología <span>·</span> Historia <span>·</span> Sistemas complejos</p>
   </main>
   <script>
@@ -91,7 +91,7 @@
       const status = document.getElementById("status");
       const seconds = document.getElementById("seconds");
       const enter = document.getElementById("enter");
-      let remaining = 8;
+      let remaining = 4;
       status.hidden = false;
 
       const timer = setInterval(() => {
