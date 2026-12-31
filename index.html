@@ -23,7 +23,9 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
 .eyebrow::before,.eyebrow::after{content:"";width:32px;height:1px;background:var(--orange);opacity:.7}
 .brand{display:block;width:min(100%,690px);height:auto;margin:0 auto 32px;filter:drop-shadow(0 0 22px rgba(241,91,42,.08))}
 h1{margin:0;font-size:clamp(25px,4vw,39px);line-height:1.18;font-weight:500;letter-spacing:.015em}
-.progress{width:min(100%,420px);height:3px;margin:30px auto 0;overflow:hidden;background:rgba(241,91,42,.16)}
+.count{margin:30px 0 0;color:var(--dim);font-size:13px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.count b{color:var(--orange);font-weight:650}
+.progress{width:min(100%,420px);height:3px;margin:12px auto 0;overflow:hidden;background:rgba(241,91,42,.16)}
 .progress>i{display:block;height:100%;background:var(--orange);box-shadow:0 0 12px rgba(241,91,42,.6);transform:scaleX(0);transform-origin:left;animation:fill 5s linear forwards}
 @keyframes fill{to{transform:scaleX(1)}}
 .skip{display:inline-block;margin-top:22px;padding:13px 30px;color:#080808;background:var(--orange);border-radius:3px;font-size:13px;font-weight:650;letter-spacing:.04em;text-decoration:none;transition:filter .2s}
@@ -38,12 +40,15 @@ h1{margin:0;font-size:clamp(25px,4vw,39px);line-height:1.18;font-weight:500;lett
 <p class="eyebrow">Acceso al archivo</p>
 <img class="brand" src="orbeautomata-header.svg" width="1200" height="300" fetchpriority="high" decoding="async" alt="OrbeAutomata. Tecnología, historia y sistemas complejos">
 <h1>Ahora en orbeautomata.es</h1>
+<p class="count">Redirigiendo en <b id="secs">5</b> <span id="unit">segundos</span></p>
 <div class="progress" role="progressbar" aria-label="Redirigiendo a orbeautomata.es" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
 <a class="skip" id="go" href="https://www.orbeautomata.es/">Entrar ahora</a>
 </main>
 <script>
 (()=>{
 var url=document.getElementById("go").href,bar=document.getElementById("bar"),done=false;
+var secs=document.getElementById("secs"),unit=document.getElementById("unit"),end=Date.now()+5000;
+var timer=setInterval(function(){var n=Math.max(0,Math.ceil((end-Date.now())/1000));secs.textContent=n;unit.textContent=n===1?"segundo":"segundos";if(!n)clearInterval(timer)},100);
 function go(){if(done)return;done=true;location.replace(url)}
 bar.addEventListener("animationend",go);
 setTimeout(go,5200);
